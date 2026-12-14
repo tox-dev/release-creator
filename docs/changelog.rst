@@ -3,6 +3,19 @@ Changelog
 
 .. towncrier release notes start
 
+.. _release-4-4-1:
+
+4.4.1 (2026-12-14)
+------------------
+
+.. _release-4-4-1-fixed:
+
+Fixed
+~~~~~
+
+- Make ``tags --next auto`` select a minor bump for ``change`` fragments unless a major bump takes precedence (:pr:`62`)
+  by :user:`gaborbernat`.
+
 .. _release-4-4-0:
 
 4.4.0 (2026-11-02)
