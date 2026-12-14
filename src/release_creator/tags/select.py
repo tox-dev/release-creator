@@ -42,7 +42,12 @@ def next_tag(bump: str, tags: list[str], fragments: list[str], prefix: str = "")
 
 def _auto_bump(fragments: list[str]) -> tuple[str, str]:
     kinds = Counter(fragment_category(Path(fragment)) or "unrecognized" for fragment in fragments)
-    bump = "major" if kinds.keys() & {"breaking", "removal"} else "minor" if "feature" in kinds else "patch"
+    if kinds.keys() & {"breaking", "removal"}:
+        bump = "major"
+    elif kinds.keys() & {"feature", "change"}:
+        bump = "minor"
+    else:
+        bump = "patch"
     if not fragments:
         return bump, f"{bump} bump: no pending fragments"
     found = ", ".join(f"{number} {kind}" for kind, number in sorted(kinds.items()))
