@@ -89,7 +89,11 @@ def _pulls(repository: str, shas: list[str]) -> dict[str, PullRequest | None]:
         },
     )
     for index, (sha, number) in enumerate(referenced.items()):
-        if _is_squash_pull(candidate := candidates.get(f"p{index}"), sha):
+        if (candidate := candidates.get(f"p{index}")) is None:
+            explain(
+                f"Ignored #{number} in the subject of commit {sha[:7]}: GitHub has no issue or pull request #{number}"
+            )
+        elif _is_squash_pull(candidate, sha):
             explain(f"Read #{number} from the subject of commit {sha[:7]}: GitHub associates no pull request with it")
             pulls[sha] = _pull_request(candidate, f"commit {sha}")
         else:
@@ -105,7 +109,8 @@ def _query(owner: str, name: str, expressions: dict[str, str]) -> dict[str, obje
         fields = " ".join(f"{alias}: {expressions[alias]}" for alias in aliases[offset : offset + batch_size])
         query = f"query {{ repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) {{ {fields} }} }}"
         result = run_text(["gh", "api", "graphql", "-F", "query=@-"], stdin=query)
-        if result.returncode:
+        # GitHub hides the pull requests of a removed account, so a subject can cite a number that reads as null.
+        if result.returncode and not _only_not_found(result.stdout):
             msg = result.stderr.strip() or "could not read GitHub pull requests"
             raise ValueError(msg)
         try:
@@ -118,6 +123,18 @@ def _query(owner: str, name: str, expressions: dict[str, str]) -> dict[str, obje
             raise TypeError(msg)
         found |= response
     return found
+
+
+def _only_not_found(output: str) -> bool:
+    try:
+        errors = json.loads(output).get("errors")
+    except AttributeError, json.JSONDecodeError:
+        return False
+    return (
+        isinstance(errors, list)
+        and bool(errors)
+        and all(isinstance(error, dict) and error.get("type") == "NOT_FOUND" for error in errors)
+    )
 
 
 def _read_alias(response: dict[str, object], alias: str, identifier: str) -> tuple[PullRequest | None, int | None]:

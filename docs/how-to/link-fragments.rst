@@ -26,9 +26,9 @@ and an introducing squash commit associated with PR #42, run:
 The command reads the introducing commit for each pending fragment in one Git query. It asks GitHub for the merged PR
 associated with each commit and credits the PR author, then every other author and co-author of its merge commit in
 commit order. GitHub can return no associated PR for a squash commit. The command then reads the ``(#42)`` that ends the
-commit subject and uses PR #42 only if it merged as that same commit, so a subject that mentions another PR links
-nothing. In GitHub Actions, grant ``pull-requests: read`` and set ``GH_TOKEN`` to the workflow token. The command edits
-the fragment and renames it to ``+cache.bugfix.md`` before Towncrier reads it:
+commit subject and uses PR #42 only if it merged as that same commit, so a subject that mentions another PR, or a number
+GitHub cannot find, links nothing. In GitHub Actions, grant ``pull-requests: read`` and set ``GH_TOKEN`` to the workflow
+token. The command edits the fragment and renames it to ``+cache.bugfix.md`` before Towncrier reads it:
 
 .. code-block:: markdown
 
