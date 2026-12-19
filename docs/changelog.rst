@@ -3,6 +3,20 @@ Changelog
 
 .. towncrier release notes start
 
+.. _release-4-4-2:
+
+4.4.2 (2026-12-19)
+------------------
+
+.. _release-4-4-2-fixed:
+
+Fixed
+~~~~~
+
+- The ``fragments`` linker no longer fails when a squash commit's subject ends in a ``(#N)`` GitHub cannot find, such as
+  a pull request GitHub removed along with its author's account; it credits the commit author instead (:pr:`66`) by
+  :user:`gaborbernat`.
+
 .. _release-4-4-1:
 
 4.4.1 (2026-12-14)
