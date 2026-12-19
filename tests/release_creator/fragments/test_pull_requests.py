@@ -95,20 +95,23 @@ def test_fragment_pull_requests_uses_first_squash_pull(monkeypatch: pytest.Monke
     assert result["+news.feature.md"].number == "3"
 
 
-def _subject_fallback(monkeypatch: pytest.MonkeyPatch, candidate: dict[str, object]) -> MagicMock:
-    responses = [
-        {
-            "data": {
-                "repository": {"c0": {"messageHeadline": "Fix a bug (#7)", "associatedPullRequests": {"nodes": []}}}
-            }
-        },
-        {"data": {"repository": {"p0": candidate}}},
-    ]
+def _subject_fallback(
+    monkeypatch: pytest.MonkeyPatch, candidate: dict[str, object] | None, *, errors: object = None, status: int = 0
+) -> MagicMock:
+    commit = {
+        "data": {"repository": {"c0": {"messageHeadline": "Fix a bug (#7)", "associatedPullRequests": {"nodes": []}}}}
+    }
+    pull: dict[str, object] = {"data": {"repository": {"p0": candidate}}}
+    if errors is not None:
+        pull["errors"] = errors
     run: MagicMock = cast(
         "MagicMock",
         create_autospec(
             process.subprocess.run,
-            side_effect=[subprocess.CompletedProcess([], 0, json.dumps(response), "") for response in responses],
+            side_effect=[
+                subprocess.CompletedProcess([], 0, json.dumps(commit), ""),
+                subprocess.CompletedProcess([], status, json.dumps(pull), "gh: request failed"),
+            ],
         ),
     )
     monkeypatch.setattr(process.subprocess, "run", run)
@@ -143,6 +146,35 @@ def test_fragment_pull_requests_ignores_subject_pull_request_merged_elsewhere(
     assert pull_requests.fragment_pull_requests("tox-dev/example", {"+news.feature.md": "a" * 40}) == {}
 
 
+def test_fragment_pull_requests_ignores_subject_number_github_cannot_resolve(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _subject_fallback(monkeypatch, None, errors=[{"type": "NOT_FOUND", "path": ["repository", "p0"]}], status=1)
+
+    assert pull_requests.fragment_pull_requests("tox-dev/example", {"+news.feature.md": "a" * 40}) == {}
+    assert (
+        "Ignored #7 in the subject of commit aaaaaaa: GitHub has no issue or pull request #7" in capsys.readouterr().err
+    )
+
+
+@pytest.mark.parametrize(
+    "errors",
+    [
+        pytest.param([{"type": "NOT_FOUND"}, {"type": "FORBIDDEN"}], id="other-error"),
+        pytest.param([], id="empty"),
+        pytest.param({"type": "NOT_FOUND"}, id="not-a-list"),
+        pytest.param(["NOT_FOUND"], id="entry-not-a-dict"),
+    ],
+)
+def test_fragment_pull_requests_reports_subject_lookup_failures(
+    monkeypatch: pytest.MonkeyPatch, errors: object
+) -> None:
+    _subject_fallback(monkeypatch, None, errors=errors, status=1)
+
+    with pytest.raises(ValueError, match="gh: request failed"):
+        pull_requests.fragment_pull_requests("tox-dev/example", {"+news.feature.md": "a" * 40})
+
+
 @pytest.mark.parametrize(
     ("nodes", "error", "message"),
     [
@@ -172,6 +204,7 @@ def test_fragment_pull_requests_rejects_bad_responses(
     [
         pytest.param("not json", "", 0, "invalid GitHub associated pull requests response", id="invalid-json"),
         pytest.param("", "API failed", 1, "API failed", id="api-failure"),
+        pytest.param("[]", "API failed", 1, "API failed", id="api-failure-json-array"),
     ],
 )
 def test_fragment_pull_requests_reports_api_failures(
