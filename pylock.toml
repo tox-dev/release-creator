@@ -819,28 +819,28 @@ sha256 = "f5ec41ed2629a508f5d0988eda142e190c9c6da971100612c4de9ad9f9b237ca"
 
 [[packages]]
 name = "idna"
-version = "3.21"
+version = "3.22"
 marker = "\"dev\" in dependency_groups or \"docs\" in dependency_groups or \"pkg-meta\" in dependency_groups or \"type\" in dependency_groups"
 requires-python = ">=3.10"
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "idna-3.21.tar.gz"
-upload-time = 2026-12-04T01:41:56.416604+00:00
-url = "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-size = 225738
+name = "idna-3.22.tar.gz"
+upload-time = 2026-12-10T23:00:32.737868+00:00
+url = "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+size = 227462
 
 [packages.sdist.hashes]
-sha256 = "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+sha256 = "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
 
 [[packages.wheels]]
-name = "idna-3.21-py3-none-any.whl"
-upload-time = 2026-12-04T01:41:55.252470+00:00
-url = "https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl"
-size = 69750
+name = "idna-3.22-py3-none-any.whl"
+upload-time = 2026-12-10T23:00:31.536272+00:00
+url = "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl"
+size = 70668
 
 [packages.wheels.hashes]
-sha256 = "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"
+sha256 = "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"
 
 [[packages]]
 name = "imagesize"
@@ -1573,57 +1573,58 @@ sha256 = "1b82aa4b37137248bd687055e109723debeb07b489de1565297dc9589c5f2d6b"
 
 [[packages]]
 name = "pytest-xdist"
-version = "3.8.0"
+version = "3.9.0"
 marker = "\"dev\" in dependency_groups or \"test\" in dependency_groups or \"type\" in dependency_groups"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = [
     { name = "execnet" },
+    { name = "pluggy" },
     { name = "pytest" },
 ]
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "pytest_xdist-3.8.0.tar.gz"
-upload-time = 2025-07-01T13:30:59.346894+00:00
-url = "https://files.pythonhosted.org/packages/78/b4/439b179d1ff526791eb921115fca8e44e596a13efeda518b9d845a619450/pytest_xdist-3.8.0.tar.gz"
-size = 88069
+name = "pytest_xdist-3.9.0.tar.gz"
+upload-time = 2026-12-11T10:54:03.920759+00:00
+url = "https://files.pythonhosted.org/packages/c4/b3/4ffa3bf16345aa32a161d0cc68de837fb9a01824e37d855d6bedbe5ee57c/pytest_xdist-3.9.0.tar.gz"
+size = 95780
 
 [packages.sdist.hashes]
-sha256 = "7e578125ec9bc6050861aa93f2d59f1d8d085595d6551c2c90b6f4fad8d3a9f1"
+sha256 = "be6fc4abb8221993f209b7b10ff02a00c98c42b14cf891b917bd56910ac2d1c8"
 
 [[packages.wheels]]
-name = "pytest_xdist-3.8.0-py3-none-any.whl"
-upload-time = 2025-07-01T13:30:56.632054+00:00
-url = "https://files.pythonhosted.org/packages/ca/31/d4e37e9e550c2b92a9cbc2e4d0b7420a27224968580b5a447f420847c975/pytest_xdist-3.8.0-py3-none-any.whl"
-size = 46396
+name = "pytest_xdist-3.9.0-py3-none-any.whl"
+upload-time = 2026-12-11T10:54:02.553300+00:00
+url = "https://files.pythonhosted.org/packages/65/9e/9993bf7c539a34201a31328348358bab41816f938a448eb59f25b31a2f73/pytest_xdist-3.9.0-py3-none-any.whl"
+size = 48406
 
 [packages.wheels.hashes]
-sha256 = "202ca578cfeb7370784a8c33d6d05bc6e13b4f25b5053c30a152269fd10f0b88"
+sha256 = "e382b84c0dbd00d6183b03ca2e10a1f39778e0fadc9f36a50096417bbb577186"
 
 [[packages]]
 name = "pyyaml"
-version = "6.0.4"
+version = "6.0.5"
 marker = "\"dev\" in dependency_groups or \"docs\" in dependency_groups or \"type\" in dependency_groups"
 requires-python = ">=3.10"
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "pyyaml-6.0.4.tar.gz"
-upload-time = 2026-11-20T23:37:05.977886+00:00
-url = "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
-size = 136336
+name = "pyyaml-6.0.5.tar.gz"
+upload-time = 2026-12-15T00:32:42.355197+00:00
+url = "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+size = 139350
 
 [packages.sdist.hashes]
-sha256 = "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+sha256 = "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
 
 [[packages.wheels]]
-name = "pyyaml-6.0.4-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
-upload-time = 2026-11-20T23:36:50.505030+00:00
-url = "https://files.pythonhosted.org/packages/b0/51/096a5495b33ff2da32f0c84f5bf8e042cf76f72641cba06ee9618ad01f4d/pyyaml-6.0.4-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
-size = 833052
+name = "pyyaml-6.0.5-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+upload-time = 2026-12-15T00:32:27.312205+00:00
+url = "https://files.pythonhosted.org/packages/0f/9e/511d65d1a049d2e40c9ba136d3566d872e83a9821ce81ace524487ee5d8b/pyyaml-6.0.5-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+size = 834198
 
 [packages.wheels.hashes]
-sha256 = "c57e40928738c4a202852759f9e1ee2c7063429a9469ee1ac15651bbf7d69963"
+sha256 = "0ad91b16a4731b59f48a9cf700b05bd47d4d32f12a86ea239c31e7154c435fc6"
 
 [[packages]]
 name = "readme-renderer"
@@ -1937,28 +1938,28 @@ sha256 = "694eb9753e14fb8ad77297fe440605711166191bdffe332027a36c58b5085d78"
 
 [[packages]]
 name = "soupsieve"
-version = "4.1.4"
+version = "4.1.5"
 marker = "\"dev\" in dependency_groups or \"docs\" in dependency_groups or \"type\" in dependency_groups"
 requires-python = ">=3.11.5"
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "soupsieve-4.1.4.tar.gz"
-upload-time = 2026-12-01T16:02:51.365966+00:00
-url = "https://files.pythonhosted.org/packages/0c/68/ea74670eae744f7da505778c4e555dbd7b59bf4458342f56fded9fac09f0/soupsieve-4.1.4.tar.gz"
-size = 189763
+name = "soupsieve-4.1.5.tar.gz"
+upload-time = 2026-12-12T18:35:43.733126+00:00
+url = "https://files.pythonhosted.org/packages/6a/1a/6be7f2948e3451db491bda7a8aaa4838d93c41953a3bc450ddba343b2038/soupsieve-4.1.5.tar.gz"
+size = 193121
 
 [packages.sdist.hashes]
-sha256 = "9f12cb9fabef3bbde8eea07539412512960fe2320d67834b3c5be71d9aea522f"
+sha256 = "ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646"
 
 [[packages.wheels]]
-name = "soupsieve-4.1.4-py3-none-any.whl"
-upload-time = 2026-12-01T16:02:49.801188+00:00
-url = "https://files.pythonhosted.org/packages/e6/50/3ff53ec2d16bac3a7b21def7c2773a32a5aebe45d01c6adf96b685cb6504/soupsieve-4.1.4-py3-none-any.whl"
-size = 62119
+name = "soupsieve-4.1.5-py3-none-any.whl"
+upload-time = 2026-12-12T18:35:42.488489+00:00
+url = "https://files.pythonhosted.org/packages/c5/3b/91a60d8304276888a5f4cbf0430de9d8fe68e5ac15e0721f858d368c4011/soupsieve-4.1.5-py3-none-any.whl"
+size = 62697
 
 [packages.wheels.hashes]
-sha256 = "03bbb16915c1e13a4746fdc84a97e5999888aae3208516604d7bfc786aba0aef"
+sha256 = "dc826c879da19a5f4bac5bc326dbf02972eaae9fb63da33737ffa176112e073e"
 
 [[packages]]
 name = "sphinx"
@@ -2005,7 +2006,7 @@ sha256 = "4c3ec13b612712c0d3ce4cbdd9e3eb91e68577e07a8e31f32f21cf178453578c"
 
 [[packages]]
 name = "sphinx-argparse-cli"
-version = "1.24.5"
+version = "1.24.6"
 marker = "\"dev\" in dependency_groups or \"docs\" in dependency_groups or \"type\" in dependency_groups"
 requires-python = ">=3.11"
 dependencies = [
@@ -2014,22 +2015,22 @@ dependencies = [
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "sphinx_argparse_cli-1.24.5.tar.gz"
-upload-time = 2026-12-06T18:19:31.883748+00:00
-url = "https://files.pythonhosted.org/packages/7f/38/dbd50fb684a087392439a6549aad01be2167d2d4ea9a87c5d7c4ab767c19/sphinx_argparse_cli-1.24.5.tar.gz"
-size = 19376
+name = "sphinx_argparse_cli-1.24.6.tar.gz"
+upload-time = 2026-12-15T00:20:07.264423+00:00
+url = "https://files.pythonhosted.org/packages/98/b8/95c66a892f19983a1c01431f950a19cc9e9716b6d8be4362392ba9355bf2/sphinx_argparse_cli-1.24.6.tar.gz"
+size = 19441
 
 [packages.sdist.hashes]
-sha256 = "77489165b8bb77f941687f9ad3760e201e375bd671b629c7364c177ed3fb18a9"
+sha256 = "4d5b4eccd881390a8ab59f0253e7634c7f2574c4dbdde5ecef5f62e115ee0af2"
 
 [[packages.wheels]]
-name = "sphinx_argparse_cli-1.24.5-py3-none-any.whl"
-upload-time = 2026-12-06T18:19:30.701846+00:00
-url = "https://files.pythonhosted.org/packages/75/ab/266f5a43af1445f1d7d7ed9bd2fa354c09447b685f7f2148f0f5174a4911/sphinx_argparse_cli-1.24.5-py3-none-any.whl"
-size = 65134
+name = "sphinx_argparse_cli-1.24.6-py3-none-any.whl"
+upload-time = 2026-12-15T00:20:05.857734+00:00
+url = "https://files.pythonhosted.org/packages/b1/f2/a6f724b2d81a64d7cf75fec6df6eae1a7f402d1c6a6c32de1ceaecdc9838/sphinx_argparse_cli-1.24.6-py3-none-any.whl"
+size = 65788
 
 [packages.wheels.hashes]
-sha256 = "5a12fb72acaa0eda4c537a443fe759595ae312cf09ba77024a2298d0323ffbe2"
+sha256 = "1944cddab809978e84759b30e0eeeefbb04c06f2a91b6e588b33375256bec3a6"
 
 [[packages]]
 name = "sphinx-basic-ng"
@@ -2383,28 +2384,28 @@ sha256 = "b854164df26db268af05f49aa5c0344b10e27a494343ff05b1e0bad3b135f5a7"
 
 [[packages]]
 name = "ty"
-version = "1.3.0"
+version = "1.4.0"
 marker = "\"dev\" in dependency_groups or \"type\" in dependency_groups"
 requires-python = ">=3.8"
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "ty-1.3.0.tar.gz"
-upload-time = 2026-12-07T21:35:32.083254+00:00
-url = "https://files.pythonhosted.org/packages/7f/83/0d4323fb0db14d3bc85aea9f0cc64be800a669c1945a60eeea5d00464104/ty-1.3.0.tar.gz"
-size = 8587485
+name = "ty-1.4.0.tar.gz"
+upload-time = 2026-12-10T21:26:22.350319+00:00
+url = "https://files.pythonhosted.org/packages/3a/3f/e5348491139b71df5383b220ab11980edecd9c833cd81c65bc964f46f5b7/ty-1.4.0.tar.gz"
+size = 8626368
 
 [packages.sdist.hashes]
-sha256 = "3d623e17951f882b279317e4b55b81b04f30b1e0a291edb1f253273e694c2179"
+sha256 = "7e738ecdbb2de185d18b42d3ee615d8d9d3b2df321d2339d6f701516cc593731"
 
 [[packages.wheels]]
-name = "ty-1.3.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
-upload-time = 2026-12-07T21:35:11.497755+00:00
-url = "https://files.pythonhosted.org/packages/6d/97/afe6541e74f77ca51acaac5600a102e5c1655ff7d3713911da28d9a4d0bc/ty-1.3.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
-size = 18620618
+name = "ty-1.4.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+upload-time = 2026-12-10T21:25:56.072351+00:00
+url = "https://files.pythonhosted.org/packages/5e/34/7539377e40d94c225b8214840656b85ac8070fa05e477024458cfff14037/ty-1.4.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+size = 18807095
 
 [packages.wheels.hashes]
-sha256 = "8761b5018d18a095cdc08de6893968ed119341bb54d3e1195072f4e35aaa6dd2"
+sha256 = "d5db51b0ca23f689e58617cdbe1fda5676208eb974f329f6bdc19e3a4fce9bef"
 
 [[packages]]
 name = "typing-extensions"
@@ -2461,53 +2462,53 @@ sha256 = "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39"
 
 [[packages]]
 name = "urllib3"
-version = "2.8.0"
+version = "2.8.1"
 marker = "\"dev\" in dependency_groups or \"docs\" in dependency_groups or \"pkg-meta\" in dependency_groups or \"type\" in dependency_groups"
 requires-python = ">=3.10"
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "urllib3-2.8.0.tar.gz"
-upload-time = 2026-09-15T19:29:36.253420+00:00
-url = "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-size = 458972
+name = "urllib3-2.8.1.tar.gz"
+upload-time = 2026-12-15T06:58:42.355697+00:00
+url = "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+size = 538743
 
 [packages.sdist.hashes]
-sha256 = "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+sha256 = "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
 
 [[packages.wheels]]
-name = "urllib3-2.8.0-py3-none-any.whl"
-upload-time = 2026-09-15T19:29:34.577402+00:00
-url = "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl"
-size = 135717
+name = "urllib3-2.8.1-py3-none-any.whl"
+upload-time = 2026-12-15T06:58:41.065839+00:00
+url = "https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl"
+size = 137362
 
 [packages.wheels.hashes]
-sha256 = "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+sha256 = "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435"
 
 [[packages]]
 name = "uv"
-version = "0.13.13"
+version = "0.13.15"
 marker = "\"dev\" in dependency_groups or \"pkg-meta\" in dependency_groups"
 requires-python = ">=3.8"
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "uv-0.13.13.tar.gz"
-upload-time = 2026-12-04T15:13:57.174710+00:00
-url = "https://files.pythonhosted.org/packages/d3/d3/495d1f84c27ccde40c4a18b05189488782a3796bbbf4f3e8a6567ccb6b49/uv-0.13.13.tar.gz"
-size = 7670409
+name = "uv-0.13.15.tar.gz"
+upload-time = 2026-12-12T10:34:14.597462+00:00
+url = "https://files.pythonhosted.org/packages/2d/58/009a3260233dd06480b11867fd7ae54dbde8056b45cb4ace6bf6a2af54a8/uv-0.13.15.tar.gz"
+size = 7702698
 
 [packages.sdist.hashes]
-sha256 = "27e52e46bbb9d6e50c7ddc04e8a836348d122fdd3a7b0a6b96c53ee75ea3d1d4"
+sha256 = "3bf2627eccff964b5f1d191a080329dd6be5bcc49db3b4ea473137d2ace99e4c"
 
 [[packages.wheels]]
-name = "uv-0.13.13-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
-upload-time = 2026-12-04T15:13:37.440635+00:00
-url = "https://files.pythonhosted.org/packages/98/42/8826fee580a06e9f8dff54ea832cd742f802f1d0e8e8472b3326b2b487ef/uv-0.13.13-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
-size = 17864788
+name = "uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+upload-time = 2026-12-12T10:33:52.680879+00:00
+url = "https://files.pythonhosted.org/packages/3c/02/3b4eb5ec9e7fa1dc7d195a09e46dbc828ba671f728d7fe257ae6ec77c7b5/uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+size = 18220893
 
 [packages.wheels.hashes]
-sha256 = "282acd989aab172885143c209d8ecf3b5cce1d38a8756f243567853039f26dde"
+sha256 = "58264a947daa2a6da71cd7d63542c0cb3369e70aec905fa13d936d7c67c93b28"
 
 [[packages]]
 name = "vcs-versioning"
@@ -2597,14 +2598,14 @@ size = 6195
 sha256 = "3fa599046443d4ca830d06e3d180cd0a675d5871af0a68daa5623318bb4d17e3"
 
 [tool.nab]
-nab-version = "0.0.32"
-created-at = 2026-12-16T03:22:05.747283+00:00
+nab-version = "0.0.34"
+created-at = 2026-12-22T16:43:19.865905+00:00
 command-line = [
     "nab",
     "lock",
+    "--no-cache",
     "--all-groups",
     "--all-extras",
-    "--no-cache",
     "--upgrade",
 ]
 input-path = "pyproject.toml"
@@ -2616,6 +2617,6 @@ platforms = [
 
 [tool.nab.validation]
 version = 1
-all-inputs-sha256 = "ef38ccaf2dab85632b0c5311cbc4847412331549412c3d78d548a30096c1d194"
-selection-inputs-sha256 = "69893bdcdc699a00d3af1bbed020cd49d87528bb3e7a2873a4020db5cef40388"
-contents-sha256 = "d024307cb1bf516694c4351ecab092a2fb1f462ec5c2996cf9d649cd372baa9c"
+all-inputs-sha256 = "f1a76f3e1c176805fc95478c1e143573fad91ccfa0fd1aa531a256ca21f4ca45"
+selection-inputs-sha256 = "95067e12d793b437cafde41487ad836f7f94f5ab66cdeb0f161c6621193b0f0b"
+contents-sha256 = "132443f2a4f8b7d7724d3284a945bf0667929866f83c2ae11274617fcae83de2"
