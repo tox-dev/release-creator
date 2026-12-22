@@ -26,9 +26,9 @@ jobs:
             pyproject.toml
       # The released release-creator from pylock.toml checks this checkout, which it never runs.
       - name: 📦 Install locked release tools
-        uses: tox-dev/github-workflows/install-locked-tools@274e22ea0ef577fc2bd0d4b9a4ac0d96e21e049d # 6.8.9
+        uses: tox-dev/github-workflows/install-locked-tools@b9f1edf8ded87a4b7cf02bf504b23b3deac0309f # 6.9.0
         with:
           groups: release-news
           venv: ${{ runner.temp }}/release-tools
       - name: 🔍 Validate changelog fragments
-        uses: tox-dev/github-workflows/validate-news@274e22ea0ef577fc2bd0d4b9a4ac0d96e21e049d # 6.8.9
+        uses: tox-dev/github-workflows/validate-news@b9f1edf8ded87a4b7cf02bf504b23b3deac0309f # 6.9.0
